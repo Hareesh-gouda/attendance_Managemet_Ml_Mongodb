@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a href="/add_student">Add Student</a>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>USN</th>
+    <th>Department</th>
+    <th>Year</th>
+    <th>Section</th>
+    <th>Attendance</th>
+</tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.name }}</td>
+    <td>{{ student.usn }}</td>
+    <td>{{ student.department }}</td>
+    <td>{{ student.year }}</td>
+    <td>{{ student.section }}</td>
+    <td>
+        <form action="/mark_attendance/{{ student._id }}" method="POST">
+            <select name="status">
+                <option>Present</option>
+                <option>Absent</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
